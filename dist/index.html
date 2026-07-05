@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- Content Security Policy -->
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self';
+    script-src 'self' 'wasm-unsafe-eval';
+    worker-src 'self' blob:;
+    style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+    font-src 'self' https://fonts.gstatic.com;
+    img-src 'self' blob: data:;
+    connect-src 'self';
+    object-src 'none';
+    base-uri 'self';
+    form-action 'none';
+  ">
+
+  <title>Tabforce - Image Converter — Yerel Görsel Dönüştürücü</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Görsellerinizi tarayıcınızda, tamamen yerel olarak (WASM) dönüştürün. Sunucu yükü yok, çerez yok, reklam yok.">
+  <meta name="keywords" content="image converter, client-side, webassembly, wasm, squoosh, avif, webp, jpeg, png, privacy-first, zero-cookie">
+  <meta name="author" content="Tabforce">
+
+  <!-- PWA Theme Color -->
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="manifest" href="/manifest.json">
+  <script type="module" crossorigin src="/assets/index-ByWFv5uT.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BN7SZCdy.css">
+<link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:inline-sw">if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/sw.js', { scope: '/' })})}</script></head>
+<body>
+
+  <main class="app-container">
+    <header class="app-header">
+      <h1 class="app-title">Tabforce - Image Converter</h1>
+      <p class="app-subtitle">İşlemler tamamen cihazınızda (WASM) yapılır. Görselleriniz hiçbir sunucuya gönderilmez.</p>
+      <div class="badge-container">
+        <span class="badge privacy">Yerel (Client-Side WASM)</span>
+        <span class="badge">Sıfır Sunucu Kaydı</span>
+        <span class="badge">Çerezsiz Mimari</span>
+      </div>
+    </header>
+
+    <div class="main-card">
+      <!-- Error Panel -->
+      <section id="error-panel" class="error-panel">
+        <div class="error-header">
+          <span id="error-title">Hata</span>
+        </div>
+        <p id="error-message"></p>
+      </section>
+
+      <!-- Upload Zone -->
+      <section id="upload-zone" class="drop-zone">
+        <h2 class="drop-zone-text">Görsel sürükleyin veya dosya seçin</h2>
+        <p class="drop-zone-subtext">Desteklenen formatlar: JPEG, PNG, WebP, AVIF, GIF, BMP, ICO, TIFF, SVG, HEIC</p>
+        <p class="drop-zone-subtext" style="margin-top: 6px;">(Maksimum 200MB, RAW formatları desteklenmez)</p>
+        <input type="file" id="file-input" accept="image/*,.heic,.heif,.tiff,.tif,.svg,.ico">
+      </section>
+
+      <!-- File Configuration Panel -->
+      <section id="file-panel" class="file-panel">
+        <div class="file-info-bar">
+          <div class="file-details">
+            <span id="file-name" class="file-name">gorsel.png</span>
+            <div class="file-meta">
+              <span id="file-size">0 KB</span>
+              <span id="file-type-badge">PNG</span>
+            </div>
+          </div>
+          <button id="btn-remove" class="btn-remove" title="Dosyayı kaldır">Kaldır</button>
+        </div>
+
+        <!-- Format Selection -->
+        <div class="config-group">
+          <label for="format-select" class="config-label">Hedef Format</label>
+          <div class="select-wrapper">
+            <select id="format-select" class="select-control">
+              <option value="jpeg">JPEG (MozJPEG)</option>
+              <option value="png">PNG (OxiPNG)</option>
+              <option value="webp">WebP</option>
+              <option value="avif">AVIF</option>
+              <option value="bmp">BMP</option>
+              <option value="ico">ICO (Favicon Paketi)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Quality Control -->
+        <div class="config-group" id="quality-group">
+          <div class="slider-container">
+            <div class="slider-header">
+              <label for="quality-slider" class="config-label" style="margin: 0;">Kalite / Sıkıştırma Seviyesi</label>
+              <span id="quality-val" class="slider-value">85%</span>
+            </div>
+            <input type="range" id="quality-slider" class="range-slider" min="5" max="100" value="85">
+            <span class="fidelity-note" id="quality-desc">
+              Gereksiz ek kalite kaybı yaratmadan, en yüksek sadakatte dönüşüm hedeflenir.
+            </span>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button id="btn-convert" class="btn-convert">
+          Dönüştürmeyi Başlat
+        </button>
+      </section>
+
+      <!-- Progress Panel -->
+      <section id="progress-panel" class="progress-panel">
+        <p id="progress-text" class="progress-text">Modüller yükleniyor...</p>
+        <div class="progress-bar-container">
+          <div id="progress-bar" class="progress-bar"></div>
+        </div>
+      </section>
+
+      <!-- Success Download Panel -->
+      <section id="success-panel" class="success-panel">
+        <h3 class="success-title">Dönüşüm Başarıyla Tamamlandı</h3>
+        <p id="success-meta" class="success-meta">Boyut: 0 KB</p>
+        <a id="btn-download" class="btn-download" download="converted-image">
+          Dosyayı İndir
+        </a>
+      </section>
+    </div>
+
+    <footer class="app-footer">
+      <p>Dosyalarınız tamamen tarayıcınızda işlenir ve hiçbir şekilde ağ üzerinden paylaşılmaz.</p>
+    </footer>
+  </main>
+
+</body>
+</html>

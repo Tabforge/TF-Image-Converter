@@ -1,0 +1,28 @@
+{
+  "name": "image-converter",
+  "version": "1.0.0",
+  "description": "Zero Cookie, Zero Tracking, Client-Side WASM Image Converter",
+  "main": "index.html",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@jsquash/avif": "^2.1.1",
+    "@jsquash/jpeg": "^1.6.0",
+    "@jsquash/oxipng": "^2.1.0",
+    "@jsquash/png": "^3.1.0",
+    "@jsquash/webp": "^1.5.0",
+    "@resvg/resvg-wasm": "^2.6.2",
+    "gifuct-js": "^2.1.2",
+    "icojs": "^0.20.1",
+    "libheif-js": "^1.19.8",
+    "tiff": "^5.0.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5",
+    "vite": "^5.2.11",
+    "vite-plugin-pwa": "^0.20.0"
+  }
+}
